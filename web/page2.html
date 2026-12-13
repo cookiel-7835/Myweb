@@ -1,0 +1,195 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流派介绍 - 星露谷物语小站</title>
+    <link rel="icon" href="../image/Cat.gif" type="image/x-icon"> 
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header class="top-nav">
+    <nav class="top-nav-links">
+        <h2><a href="../index.html">星露谷物语小站</a></h2>
+        <h2><a href="page1.html">农场种类</a></h2>
+        <h2><a href="page2.html" class="current">流派介绍</a></h2>
+        <h2><a href="page3.html">我的存档</a></h2>
+    </nav>
+</header>
+
+    <div class="fixed-decor left" aria-hidden="true">
+        <img src="../image/Stone_Junimo.png" alt="" class="sway-img">
+        <img src="../image/Pig.png" alt="" class="hop-img">
+        <img src="../image/Stardrop.png" alt="" class="twinkle-img">
+    </div>
+    <div class="fixed-decor right" aria-hidden="true">
+        <img src="../image/Cat.gif" alt="" class="sway-img">
+        <img src="../image/Sheep.png" alt="" class="hop-img">
+        <img src="../image/Iridium_Turtle.png" alt="" class="twinkle-img">
+    </div>
+
+    <div class="content-area">
+        <div class="main-wrapper">
+
+            <h2>流派介绍</h2>
+            <p class="back-link"><a href="../index.html">← 返回首页</a></p>
+
+            <div class="carousel">
+
+                <div class="carousel-viewport">
+                    <div class="carousel-track">
+
+                        <!-- ===== 第 1 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="grandpa.html" aria-label="查看：爷爷流">
+                                <span class="slide-title">爷爷流</span>
+                                <span class="slide-pic"><img src="../image/grandpa.png" alt="爷爷流" draggable="false">
+                                </span>
+                            </a>
+                        </div>
+
+                        <!-- ===== 第 2 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="pig_raise.html" aria-label="查看：养猪流">
+                                <span class="slide-title">养猪流</span>
+                                 <span class="slide-pic"><img src="../image/pig_raise.png" alt="养猪流" draggable="false"></span>
+                            </a>
+                        </div>
+
+                        <!-- ===== 第 3 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="sheep_raise.html" aria-label="查看：绵羊流">
+                                <span class="slide-title">绵羊流</span>
+                                <span class="slide-pic"><img src="../image/sheep_raise.png" alt="绵羊流" draggable="false"></span>
+                            </a>
+                        </div>
+
+                        <!-- ===== 第 4 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="brewing.html" aria-label="查看：酿酒流">
+                                <span class="slide-title">酿酒流</span>
+                                <span class="slide-pic"><img src="../image/brewing.png" alt="酿酒流" draggable="false"></span>
+                            </a>
+                        </div>
+                        <!-- ===== 第 5 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="canning_jar.html" aria-label="查看：罐头瓶流">
+                                <span class="slide-title">罐头瓶流</span>
+                                <span class="slide-pic"><img src="../image/canning_jar.png" alt="罐头瓶流" draggable="false"></span>
+                            </a>
+                        </div>
+                        <!-- ===== 第 6 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="chick_code.html" aria-label="查看：代码流">
+                                <span class="slide-title">代码流</span>
+                                <span class="slide-pic"><img src="../image/chick_code.png" alt="代码流" draggable="false"></span>
+                            </a>
+                        </div>
+                        <!-- ===== 第 7 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="gemstone.html" aria-label="查看：宝石流">
+                                <span class="slide-title">宝石流</span>
+                                <span class="slide-pic"><img src="../image/gemstone.png" alt="宝石流" draggable="false"></span>
+                            </a>
+                        </div>
+                        <!-- ===== 第 8 张 ===== -->
+                        <div class="slide">
+                            <a class="slide-link" href="beehive.html" aria-label="查看：蜂房流">
+                                <span class="slide-title">蜂房流</span>
+                                <span class="slide-pic"><img src="../image/beehive.png" alt="蜂房流" draggable="false"></span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="carousel-btn prev" type="button" aria-label="上一张">‹</button>
+                <button class="carousel-btn next" type="button" aria-label="下一张">›</button>
+
+                <div class="carousel-dots"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+    document.querySelectorAll('.carousel').forEach(carousel => {
+
+        const track    = carousel.querySelector('.carousel-track');
+        const slides   = [...track.children];
+        const prev     = carousel.querySelector('.carousel-btn.prev');
+        const next     = carousel.querySelector('.carousel-btn.next');
+        const dotsBox  = carousel.querySelector('.carousel-dots');
+        const viewport = carousel.querySelector('.carousel-viewport');
+
+        let index = 0;
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.setAttribute('aria-label', `第 ${i + 1} 张`);
+            dot.addEventListener('click', () => go(i));
+            dotsBox.appendChild(dot);
+        });
+        const dots = [...dotsBox.children];
+        function go(i) {
+            index = (i + slides.length) % slides.length;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            dots.forEach((d, k) => d.classList.toggle('active', k === index));
+            slides.forEach((s, k) => {
+                const a = s.querySelector('a');
+                if (a) a.tabIndex = (k === index) ? 0 : -1;
+            });
+        }
+
+        prev.addEventListener('click', () => go(index - 1));
+        next.addEventListener('click', () => go(index + 1));
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') 
+
+
+go(index - 1);
+            if (e.key === 'ArrowRight') go(index + 1);
+        });
+        let startX = 0;
+        let startY = 0;
+        let moved  = false;
+
+        viewport.addEventListener('touchstart', e => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            moved  = false;
+        }, { passive: true });
+
+        viewport.addEventListener('touchmove', e => {
+            if (Math.abs(e.touches[0].clientX - startX) > 10 ||
+                Math.abs(e.touches[0].clientY - startY) > 10) {
+                moved = true;
+            }
+        }, { passive: true });
+
+        viewport.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 50) {
+                moved = true;
+                go(index + (dx < 0 ? 1 : -1));
+            }
+        }, { passive: true });
+        track.addEventListener('click', e => {
+            if (moved) {
+                e.preventDefault();
+                e.stopPropagation();
+                moved = false;
+            }
+        }, true);
+        if (slides.length <= 1) {
+            prev.style.display = 'none';
+            next.style.display = 'none';
+            dotsBox.style.display = 'none';
+        }
+
+        go(0);
+    });
+    </script>
+
+</body>
+</html>
